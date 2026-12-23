@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gdziewesele": {
+      "type": "http",
+      "url": "https://www.gdziewesele.pl/mcp"
+    }
+  }
+}

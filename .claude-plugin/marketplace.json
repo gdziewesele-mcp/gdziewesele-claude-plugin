@@ -1,0 +1,15 @@
+{
+  "name": "gdziewesele-pl",
+  "owner": {
+    "name": "GdzieWesele.pl",
+    "url": "https://www.gdziewesele.pl/"
+  },
+  "description": "Plugins from GdzieWesele.pl, the Polish wedding directory.",
+  "plugins": [
+    {
+      "name": "gdziewesele",
+      "source": "./",
+      "description": "Search Polish wedding venues and service providers on GdzieWesele.pl, with reviews, planning guides and photo inspirations."
+    }
+  ]
+}

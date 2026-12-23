@@ -1,0 +1,22 @@
+{
+  "name": "gdziewesele",
+  "displayName": "GdzieWesele.pl",
+  "version": "1.0.0",
+  "description": "Plan a wedding in Poland: search wedding venues and service providers on GdzieWesele.pl by city, guest count, price and rating, read reviews, planning guides and photo inspirations. Works in Polish and English.",
+  "author": {
+    "name": "GdzieWesele.pl",
+    "url": "https://www.gdziewesele.pl/"
+  },
+  "homepage": "https://www.gdziewesele.pl/asystent-ai",
+  "license": "MIT",
+  "keywords": [
+    "wedding",
+    "wedding-venues",
+    "poland",
+    "wesele",
+    "sale-weselne",
+    "event-planning"
+  ],
+  "privacyPolicyUrl": "https://www.gdziewesele.pl/asystent-ai#prywatnosc",
+  "repository": "https://github.com/gdziewesele-mcp/gdziewesele-claude-plugin"
+}

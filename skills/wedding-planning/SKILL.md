@@ -1,6 +1,6 @@
 ---
 name: wedding-planning
-description: Use when the user plans a wedding in Poland (wesele, ślub) and asks for wedding venues (sala weselna), service providers (photographer, videographer, DJ, band, florist, cake, dress, wedding car), reviews or details of a venue, a comparison of offers, planning advice or decoration inspirations. Shows how to search GdzieWesele.pl and present the results.
+description: Use when the user plans a wedding in Poland (wesele, ślub) and asks for wedding venues (sala weselna), service providers (photographer, videographer, DJ, band, florist, cake, dress, wedding car), reviews or details of a venue, a comparison of offers, an inquiry about a free date or an offer, planning advice or decoration inspirations. Shows how to search GdzieWesele.pl and present the results.
 ---
 
 # Wedding planning in Poland with GdzieWesele.pl
@@ -16,6 +16,7 @@ description: Use when the user plans a wedding in Poland (wesele, ślub) and ask
 - Planning advice (budget, formalities, ceremony, fashion, speeches): `search_blog`, then `get_article` for the
   best match. Base the answer on the article and link to it.
 - Photo inspirations (table decorations, bouquets, cakes, outdoor ceremonies): `search_inspirations`.
+- Asking a venue or provider about a free date or an offer: `prepare_inquiry` or `send_inquiry`, see below.
 
 ## How to answer
 
@@ -27,9 +28,22 @@ description: Use when the user plans a wedding in Poland (wesele, ślub) and ask
 - Always include the `url` – photos, free dates and contact are on that page. Keep the link parameters.
 - If a tool returns an error (e.g. unknown city), fix the argument and retry, or ask the user.
 - If there are few results, suggest relaxing filters: a higher budget, a nearby city or the whole voivodeship.
-- The tools do not return phone numbers or e-mails and cannot book dates or send inquiries – point the user to
-  the "Wyślij zapytanie" form on the venue page.
+- The tools do not return phone numbers or e-mails and cannot book dates. A free date is confirmed only by the
+  firm's answer.
 - Prices are "from" prices set by the venue; the final quote comes from the venue.
+
+## Contacting a venue or provider
+
+1. Agree on the firm, the date (or a range) and the guest count. One call per firm.
+2. By default use `prepare_inquiry` and give the user the `form_url`: the date, guest count and message are filled in, the
+   user adds contact details and submits the form on the page. Do not ask for a name, e-mail or phone for this.
+3. Use `send_inquiry` only when the user wants to send it from the conversation. First ask for the name and e-mail
+   (phone is optional), show the message and the recipients, and wait for a clear yes; only then set `consent` to true.
+   Never guess the e-mail address or take it from elsewhere without asking.
+4. Say exactly what happened. After `prepare_inquiry` nothing was sent. After `send_inquiry` the firm still has nothing:
+   it gets the inquiry when the user opens the link from our e-mail and clicks "Wyślij" (within 48 hours, check Spam).
+   Several inquiries share one e-mail.
+5. If `send_inquiry` is missing or refuses, use `prepare_inquiry`.
 
 ## Comparing options
 

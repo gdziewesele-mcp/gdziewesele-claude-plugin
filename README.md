@@ -12,6 +12,8 @@ so couples can plan a wedding in plain language, in Polish or English.
 - **Check one venue or company**: description, address, capacity, starting price, amenities and latest reviews.
 - **Get planning advice** from the GdzieWesele.pl guide: budget, formalities, ceremony, fashion and speeches.
 - **Browse photo inspirations**: table decorations, bouquets, cakes and outdoor ceremonies.
+- **Contact a venue or company**: get a link to its inquiry form with the date, guest count and message filled in, or let
+  Claude send the inquiry. The company receives it only after you confirm it with a link we e-mail to you.
 
 Every result links to its page on GdzieWesele.pl, with photos and a contact form.
 
@@ -27,18 +29,22 @@ Every result links to its page on GdzieWesele.pl, with photos and a contact form
 - Polećcie fotografa ślubnego w Krakowie z oceną co najmniej 4,5.
 - Compare three restaurants in Kielce that can host 80 guests.
 - Jak zaplanować budżet wesela na 120 osób?
+- Zapytaj trzy najlepsze sale pod Krakowem o wolny termin w czerwcu 2028 na 120 osób.
 
 ## What is inside
 
 - One skill, `wedding-planning`, with instructions for choosing the search tools and presenting results.
-- One remote MCP server, `https://www.gdziewesele.pl/mcp`. It is read-only and needs no account or API key.
+- One remote MCP server, `https://www.gdziewesele.pl/mcp`. It needs no account or API key.
+  All tools are read-only except `send_inquiry`.
 
 The plugin runs no code on your computer: it has no hooks, scripts or packages to install.
 
 ## Privacy
 
-The server receives only the search parameters that Claude sends to its tools, not your conversation. It returns public
-directory data. Search requests are logged for usage statistics. Details:
+The server receives only the parameters that Claude sends to its tools, not your conversation. It returns public directory
+data. If you ask Claude to send an inquiry, the server also receives your name, e-mail address, message and, if you give
+it, phone number. They go to the chosen company only after you confirm by e-mail; unconfirmed data is deleted within three
+days. Search requests are logged for usage statistics. Details:
 [privacy of the MCP server](https://www.gdziewesele.pl/asystent-ai#prywatnosc).
 
 Results are ordered without paid promotion. Prices are starting prices given by the companies, so confirm the final
